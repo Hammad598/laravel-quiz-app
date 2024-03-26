@@ -30,6 +30,14 @@
                         <label for="name">name</label>
                         <input type="text" class="form-control" id="name" placeholder="name" name="name" value="{{ old('name', $category->name) }}" />
                     </div>
+                    <div class="form-group">
+                        <label for="start">Start Time</label>
+                        <input type="text" class="form-control" id="start" placeholder="time" name="start" value="{{ old('start', $category->start) }}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="end">End Time</label>
+                        <input type="text" class="form-control" id="end" placeholder="end" name="end" value="{{ old('end', $category->end) }}" />
+                    </div>
                     <button type="submit" class="btn btn-primary btn-block">{{ __('Save')}}</button>
                 </form>
             </div>

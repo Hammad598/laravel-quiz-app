@@ -34,7 +34,7 @@
             <li class="nav-item {{ request()->is('admin/categories') || request()->is('admin/categories') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.categories.index') }}">
                     <i class="fas fa-cogs"></i>
-                    <span>{{ __('Category') }}</span></a>
+                    <span>{{ __('Subject') }}</span></a>
             </li>
 
             <li class="nav-item {{ request()->is('admin/questions') || request()->is('admin/questions') ? 'active' : '' }}">

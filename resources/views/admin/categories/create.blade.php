@@ -20,7 +20,7 @@
         <div class="card shadow">
             <div class="card-header">
                 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                    <h1 class="h3 mb-0 text-gray-800">{{ __('create category') }}</h1>
+                    <h1 class="h3 mb-0 text-gray-800">{{ __('Add Paper') }}</h1>
                     <a href="{{ route('admin.categories.index') }}" class="btn btn-primary btn-sm shadow-sm">{{ __('Go Back') }}</a>
                 </div>
             </div>
@@ -29,8 +29,19 @@
                     @csrf
                     <div class="form-group">
                         <label for="name">{{ __('name') }}</label>
-                        <input type="text" class="form-control" id="name" placeholder="{{ __('name') }}" name="name" value="{{ old('name') }}" />
+                        <input type="text" class="form-control" id="name" placeholder="{{ __('English') }}" name="name" value="{{ old('name') }}" />
                     </div>
+
+                    <div class="form-group">
+                        <label for="start">{{ __('Start time') }}</label>
+                        <input type="datetime-local" class="form-control" id="start" name="start" value="{{ old('start') }}" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end">{{ __('End time') }}</label>
+                        <input type="datetime-local" class="form-control" id="end" name="end" value="{{ old('end') }}" />
+                    </div>
+
                     <button type="submit" class="btn btn-primary btn-block">{{ __('Save') }}</button>
                 </form>
             </div>

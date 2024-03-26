@@ -23,15 +23,33 @@ class CategoryController extends Controller
         return view('admin.categories.create');
     }
 
+    // public function store(CategoryRequest $request): RedirectResponse
+    // {
+    //     Category::create($request->validated());
+
+    //     return redirect()->route('admin.categories.index')->with([
+    //         'message' => 'successfully created !',
+    //         'alert-type' => 'success'
+    //     ]);
+    // }
     public function store(CategoryRequest $request): RedirectResponse
     {
-        Category::create($request->validated());
+        // dd($request->all());
+        $data = $request->validated();
+        
+        // Ensure 'start' and 'end' fields are included in $data
+        // $data['start'] = $request->input('start');
+        // $data['end'] = $request->input('end');
+
+        $test=Category::create($data);
+        // dd($test);
 
         return redirect()->route('admin.categories.index')->with([
             'message' => 'successfully created !',
             'alert-type' => 'success'
         ]);
     }
+
 
     public function show(Category $category): View
     {

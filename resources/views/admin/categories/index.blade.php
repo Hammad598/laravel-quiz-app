@@ -10,14 +10,14 @@
         <div class="card">
             <div class="card-header py-3 d-flex">
                 <h6 class="m-0 font-weight-bold text-primary">
-                    {{ __('category') }}
+                    {{ __('Paper List') }}
                 </h6>
                 <div class="ml-auto">
                     <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
                         <span class="icon text-white-50">
                             <i class="fa fa-plus"></i>
                         </span>
-                        <span class="text">{{ __('New category') }}</span>
+                        <span class="text">{{ __('New Paper') }}</span>
                     </a>
                 </div>
             </div>
@@ -31,6 +31,8 @@
                                 </th>
                                 <th>No</th>
                                 <th>Name</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -42,6 +44,9 @@
                                 </td>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $category->name }}</td>
+                                <td>{{ $category->start }}</td>
+                                <td>{{ $category->end }}</td>
+
                                 <td>
                                     <div class="btn-group btn-group-sm">
                                         <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-info">

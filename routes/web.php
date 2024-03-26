@@ -3,7 +3,8 @@
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,17 +20,27 @@ Route::get('/', function () {
     return redirect()->route('client.test');
 });
 
+Route::get('error',[\App\Http\Controllers\TestController::class, 'error'])->name('error');
+
+
 Route::group(['middleware' => 'auth'], function() {
    
-    Route::get('test',[\App\Http\Controllers\TestController::class, 'index'])->name('client.test');
-    Route::post('test',[\App\Http\Controllers\TestController::class, 'store'])->name('client.test.store');
+    Route::get('test',[\App\Http\Controllers\TestController::class, 'index'])->name('client.test')->middleware(['check.category.time', 'check.question.submission']);
+    Route::post('test',[\App\Http\Controllers\TestController::class, 'store'])->name('client.test.store')->middleware('check.question.submission');
     Route::get('results/{result_id}',[\App\Http\Controllers\ResultController::class, 'show'])->name('client.results.show');
 
     // admin only
     Route::group(['middleware' => 'isAdmin','prefix' => 'admin', 'as' => 'admin.'], function() {
         Route::get('dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard.index');
-        Route::resource('permissions', \App\Http\Controllers\Admin\PermissionController::class);
-        Route::delete('permissions_mass_destroy', [\App\Http\Controllers\Admin\PermissionController::class, 'massDestroy'])->name('permissions.mass_destroy');
+        // Route::resource('permissions', \App\Http\Controllers\Admin\PermissionController::class);
+        Route::get('admin/permission',[PermissionController::Class,'index'])->name('permissions.index');
+        Route::post('admin/permission',[PermissionController::Class,'store'])->name('permissions.store');
+        Route::get('admin/permission/create',[PermissionController::Class,'create'])->name('permissions.create');
+        // Route::get('admin/permission/{permission}',[PermissionController::Class,'show'])->name('permissions.show');
+        Route::put('admin/permission/{permission}',[PermissionController::Class,'update'])->name('permissions.update');
+        Route::DELETE('admin/permission/{permission}',[PermissionController::Class,'destroy'])->name('permissions.destroy');
+        Route::get('admin/permission/{permission}/edit',[PermissionController::Class,'edit'])->name('permissions.edit');
+        Route::delete('permissions_mass_destroy', [PermissionController::class, 'massDestroy'])->name('permissions.mass_destroy');
         Route::resource('roles', \App\Http\Controllers\Admin\RoleController::class);
         Route::delete('roles_mass_destroy', [\App\Http\Controllers\Admin\RoleController::class, 'massDestroy'])->name('roles.mass_destroy');
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class);

@@ -2,7 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\TestController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -13,7 +14,13 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+Route::get('login',[AuthController::class, 'login'])->name('login');
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::group(['middleware'=>'auth:sanctum'], function() {
+    Route::get('test',[TestController::class, 'index'])->name('test')->middleware(['check.category.time', 'check.question.submission']);
+    Route::post('teststore',[TestController::class, 'store'])->name('teststore')->middleware('check.question.submission');
+    Route::get('getTime',[TestController::class, 'getTime'])->name('getTime')->middleware(['check.category.time', 'check.question.submission']);
+    Route::get('logout',[TestController::class, 'logout'])->name('logout');
+
 });
+

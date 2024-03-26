@@ -46,6 +46,13 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class, 'role_user');
     }
 
+    // In app/Models/User.php
+
+public function hasRole($role)
+{
+    return $this->roles()->where('title', $role)->exists();
+}
+
     public function userResults()
     {
         return $this->hasMany(Result::class);
