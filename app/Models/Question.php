@@ -10,6 +10,7 @@ class Question extends Model
     use HasFactory;
 
     protected $guarded = ['id', 'created_at', 'updated_at'];
+    protected $fillable = ['category_id', 'question_text'];
 
     public function category(){
         return $this->belongsTo(Category::class);
@@ -17,6 +18,11 @@ class Question extends Model
 
     public function questionOptions(){
         return $this->hasMany(Option::class);
+    }
+    // Define the relationship to options
+    public function options()
+    {
+        return $this->hasMany(Option::class, 'question_id');
     }
     
 }

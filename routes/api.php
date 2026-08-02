@@ -14,12 +14,13 @@ use App\Http\Controllers\API\TestController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-Route::get('login',[AuthController::class, 'login'])->name('login');
+Route::post('login',[AuthController::class, 'login'])->name('login');
 
 Route::group(['middleware'=>'auth:sanctum'], function() {
     Route::get('test',[TestController::class, 'index'])->name('test')->middleware(['check.category.time', 'check.question.submission']);
     Route::post('teststore',[TestController::class, 'store'])->name('teststore')->middleware('check.question.submission');
     Route::get('getTime',[TestController::class, 'getTime'])->name('getTime')->middleware(['check.category.time', 'check.question.submission']);
+    Route::post('uploadPicture',[TestController::class, 'uploadPicture'])->name('uploadPicture')->middleware(['check.question.submission']);
     Route::get('logout',[TestController::class, 'logout'])->name('logout');
 
 });

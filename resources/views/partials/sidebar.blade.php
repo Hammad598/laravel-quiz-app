@@ -55,6 +55,21 @@
                     <span>{{ __('Result') }}</span></a>
             </li>
 
+            <li class="nav-item {{ request()->is('admin/monitor') || request()->is('admin/monitor') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('admin.monitor.index') }}">
+                    <i class="fas fa-chart-line"></i>
+                    <span>{{ __('Monitor') }}</span></a>
+            </li>
+
+            <li class="nav-item {{ request()->is('admin/papers') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('admin.papers.index') }}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>{{ __('submitted Papers') }}</span>
+                </a>
+            </li>
+
+            
+
 
 
         </ul>

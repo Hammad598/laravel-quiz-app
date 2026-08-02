@@ -48,13 +48,30 @@ class User extends Authenticatable
 
     // In app/Models/User.php
 
-public function hasRole($role)
-{
-    return $this->roles()->where('title', $role)->exists();
-}
+    public function hasRole($role)
+    {
+        return $this->roles()->where('title', $role)->exists();
+    }
 
     public function userResults()
     {
         return $this->hasMany(Result::class);
     }
+    public function paperProgress()
+    {
+        return $this->hasOne(UserPaperProgress::class);
+    }
+
+    public function submittedCategories()
+    {
+        return $this->belongsToMany(Category::class, 'category_user');
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_user', 'user_id', 'category_id')
+                    ->withTimestamps();
+    }
+
+
 }

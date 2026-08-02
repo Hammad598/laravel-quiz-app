@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\MonitorController;
+use App\Http\Controllers\Admin\SubmittedPapersController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,7 +27,6 @@ Route::get('error',[\App\Http\Controllers\TestController::class, 'error'])->name
 
 
 Route::group(['middleware' => 'auth'], function() {
-   
     Route::get('test',[\App\Http\Controllers\TestController::class, 'index'])->name('client.test')->middleware(['check.category.time', 'check.question.submission']);
     Route::post('test',[\App\Http\Controllers\TestController::class, 'store'])->name('client.test.store')->middleware('check.question.submission');
     Route::get('results/{result_id}',[\App\Http\Controllers\ResultController::class, 'show'])->name('client.results.show');
@@ -61,6 +63,18 @@ Route::group(['middleware' => 'auth'], function() {
         // results
         Route::resource('results', \App\Http\Controllers\Admin\ResultController::class);
         Route::delete('results_mass_destroy', [\App\Http\Controllers\Admin\ResultController::class, 'massDestroy'])->name('results.mass_destroy');
+
+        //monitor
+        Route::get('/admin/monitor', [MonitorController::class, 'index'])->name('monitor.index');
+        Route::get('/admin/monitor/show/{id}', [MonitorController::class, 'show'])->name('monitor.show');
+        Route::delete('/admin/monitor/delete/{id}', [MonitorController::class, 'destroy'])->name('monitor.destroy');
+        Route::delete('monitor_mass_destroy', [MonitorController::class, 'massDestroy'])->name('monitor.mass_destroy');
+
+        //submitted paper
+        Route::get('/admin/papers', [SubmittedPapersController::class, 'index'])->name('papers.index');
+        Route::delete('/admin/papers/delete/{id}', [SubmittedPapersController::class, 'destroy'])->name('papers.destroy');
+        Route::delete('papers_mass_destroy', [SubmittedPapersController::class, 'massDestroy'])->name('papers.mass_destroy');
+
     });
 
 });
